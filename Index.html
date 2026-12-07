@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista Membro — OJP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#070b1a;--card:rgba(255,255,255,.92);--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--primary:#4f46e5;--primary2:#7c3aed;--green:#16a34a;--radius:20px}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden;min-height:100vh}
+.bg-glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.55;pointer-events:none}
+.glow-1{width:480px;height:480px;background:#4f46e5;top:-120px;left:-80px}
+.glow-2{width:420px;height:420px;background:#ec4899;top:320px;right:-120px}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 70%);pointer-events:none;z-index:0}
+.topbar{position:relative;z-index:2;max-width:1160px;margin:18px auto 0;padding:14px 18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;backdrop-filter:blur(14px)}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:.5px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);box-shadow:0 10px 30px rgba(168,85,247,.45)}
+.brand h1{margin:0;font-size:22px;line-height:1}.brand p{margin:5px 0 0;color:#cbd5e1;font-size:12.5px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.35)}
+.btn-light{background:#fff;color:#1e293b}.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.16)}
+main{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:26px 18px 40px}
+.hero{display:flex;gap:18px;align-items:stretch;margin-bottom:18px}
+.hero>div:first-child{flex:1.6}.pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.hero h2{font-size:clamp(36px,5.5vw,58px);line-height:.98;margin:16px 0 12px;letter-spacing:-1.5px}.hero h2 em{font-style:normal;background:linear-gradient(90deg,#a5b4fc,#e879f9,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#cbd5e1;max-width:480px;line-height:1.6;margin:0}
+.hero-card{flex:1;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
+.hero-card-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.5px;color:#cbd5e1;font-weight:700}.live{color:#4ade80;letter-spacing:.5px}
+.hero-card>strong{font-size:64px;line-height:1;display:block;margin:14px 0}
+.hero-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.15)}
+.hero-bar span{transition:width .5s}#heroBarMane{background:#60a5fa}#heroBarFeto{background:#f472b6}
+.hero-legend{display:flex;gap:16px;margin-top:12px;font-size:13px;color:#e2e8f0}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}.dot.blue{background:#60a5fa}.dot.pink{background:#f472b6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.stat{display:flex;gap:14px;align-items:center}.stat>div:last-child{display:flex;flex-direction:column;gap:3px}.stat span{color:var(--muted);font-size:13px}.stat strong{font-size:28px;line-height:1}
+.icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.icon.blue{background:#dbeafe}.icon.indigo{background:#e0e7ff}.icon.pink{background:#fce7f3}.icon.green{background:#dcfce7}
+.stat.highlight{background:linear-gradient(135deg,#0f172a,#312e81);color:#fff}.stat.highlight span{color:#cbd5e1}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;margin-bottom:18px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.panel-head>div{display:flex;gap:12px;align-items:center}.step{background:#111827;color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.panel h2{margin:0;font-size:19px}.hint{color:var(--muted);font-size:12.5px;margin:0}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:span 2}.field label{font-size:12.5px;font-weight:700;color:#334155}
+input,select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;background:#f8fafc;transition:.2s}
+input:focus,select:focus{outline:none;border-color:#6366f1;background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.14)}
+.check-card{grid-column:span 2;display:flex;gap:12px;align-items:center;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:12px 14px;cursor:pointer}
+.check-card input{width:20px;height:20px;accent-color:#16a34a}.check-card span{display:flex;flex-direction:column}.check-card small{color:var(--muted)}
+.btn-big{padding:14px;font-size:15px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:2;min-width:240px;display:flex;align-items:center;gap:8px;background:#f8fafc;border:1.5px solid var(--line);border-radius:12px;padding:0 12px}.search input{border:0;background:transparent;padding:12px 0}.search input:focus{box-shadow:none}
+.toolbar select{flex:1;min-width:130px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:780px}
+th{text-align:left;padding:12px;border-bottom:2px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+td{padding:13px 12px;border-bottom:1px solid #f1f5f9;font-size:14px}tbody tr:hover{background:#f8fafc}
+.badge{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800}.badge.yes{background:#dcfce7;color:#166534}.badge.no{background:#fee2e2;color:#991b1b}
+.row-actions{display:flex;gap:6px}.btn-sm{padding:8px 11px;font-size:12px;border-radius:9px}.btn-del{background:#fee2e2;color:#991b1b}.btn-toggle{background:#e0e7ff;color:#3730a3}
+.empty{text-align:center;color:var(--muted);padding:28px 0;line-height:1.6}.empty span{font-size:13px}
+footer{text-align:center;color:#94a3b8;font-size:12.5px;padding:8px}
+@media(max-width:800px){.hero{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}form{grid-template-columns:1fr}.field.full,.check-card{grid-column:span 1}.topbar{margin:12px}}
+@media print{body{background:#fff}.bg-glow,.bg-grid,.topbar .top-actions,.form-panel,.toolbar,.panel-head .btn{display:none!important}.topbar,.hero,.panel{color:#000;background:#fff;box-shadow:none}}
+
+/* --- Template pages (clinic-style structure, OJP content) --- */
+.nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav a{color:#e2e8f0;text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:10px}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a.active{background:#fff;color:#1e293b}
+.page-hero{padding:10px 0 6px}.page-hero h2{font-size:clamp(30px,4vw,44px);margin:8px 0;letter-spacing:-1px}
+.page-hero p{color:#cbd5e1;max-width:620px;line-height:1.6}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.feature-card h3{margin:6px 0}.feature-card p{color:var(--muted);line-height:1.6;font-size:14px}
+.team-card{text-align:center}.avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;margin:0 auto 10px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899)}
+.testi{font-style:italic;line-height:1.7;color:#334155}.testi b{display:block;font-style:normal;margin-top:10px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}
+.info-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.info-row b{min-width:110px}
+.error-box{text-align:center;padding:50px 20px}.error-box strong{font-size:90px;line-height:1;display:block;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:800px){.grid-3,.grid-2,.contact-grid{grid-template-columns:1fr}}
+
+</style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+<div class="bg-grid"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">OJP</div>
+    <div>
+      <h1>Lista Membro</h1>
+      <p>Organizasaun Juventude • Dili, Timor-Leste</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btnExport" class="btn btn-primary">⬇ Export Excel</button>
+    <label class="btn btn-light">⬆ Import Excel <input type="file" id="fileImport" accept=".xlsx,.xls" hidden></label>
+    <button id="btnPrint" class="btn btn-ghost">🖨 Print</button>
+  </div>
+<nav class="nav"><a href="index.html">Home</a><a href="about.html">Kona-ba</a><a href="feature.html">Feature</a><a href="service.html">Programa</a><a href="team.html">Ekipa</a><a href="appointment.html">Rejistu</a><a href="testimonial.html">Testemuña</a><a href="contact.html">Kontaktu</a></nav></header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="pill">✦ Sistema Membru 2026</span>
+      <h2>Jere membru<br><em>ho fasil &amp; lalais.</em></h2>
+      <p>Rejistu, buka, filtra no halo prezensa membru OJP iha fatin ida de'it.</p>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-top"><span>MEMBRU ATIVA</span><span class="live">● LIVE</span></div>
+      <strong id="heroTotal">0</strong>
+      <div class="hero-bar"><span id="heroBarMane"></span><span id="heroBarFeto"></span></div>
+      <div class="hero-legend"><span><i class="dot blue"></i> Mane</span><span><i class="dot pink"></i> Feto</span></div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="card stat"><div class="icon blue">👥</div><div><span>Total Membro</span><strong id="statTotal">0</strong></div></div>
+    <div class="card stat"><div class="icon indigo">👨</div><div><span>Mane</span><strong id="statMane">0</strong></div></div>
+    <div class="card stat"><div class="icon pink">👩</div><div><span>Feto</span><strong id="statFeto">0</strong></div></div>
+    <div class="card stat highlight"><div class="icon green">✓</div><div><span>Prezensa Ohin</span><strong id="statPrezensa">0</strong></div></div>
+  </section>
+
+  <section class="panel form-panel">
+    <div class="panel-head">
+      <div><span class="step">01</span><h2>Rejistu Membro Foun</h2></div>
+      <p class="hint">ID OJP sei kria automatikamente: OJP-001, OJP-002, ...</p>
+    </div>
+    <form id="formMembro">
+      <div class="field full"><label>Naran Kompletu *</label><input id="fNaran" placeholder="Ex: Joao Santos" required></div>
+      <div class="field"><label>Sexu *</label><select id="fSexu" required><option value="">Hili Sexu</option><option>Mane</option><option>Feto</option></select></div>
+      <div class="field"><label>Grupu Idade *</label><select id="fIdade" required><option value="">Hili Idade</option><option>16-25</option><option>26-35</option><option>&gt;35</option></select></div>
+      <div class="field"><label>Telefone</label><input id="fTelefone" placeholder="+670 ..." type="tel"></div>
+      <div class="field"><label>Suku *</label><input id="fSuku" placeholder="Ex: Comoro" required></div>
+      <label class="check-card"><input type="checkbox" id="fPrezensa"><span><b>Prezensa ohin</b><small>Marka se membru mai ohin</small></span></label>
+      <button class="btn btn-primary btn-big" type="submit">+ Aumenta Membro</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div><span class="step">02</span><h2>Lista Membro</h2></div>
+      <button id="btnReset" class="btn btn-ghost">↺ Hamoos Filtru</button>
+    </div>
+    <div class="toolbar">
+      <div class="search"><span>🔍</span><input id="q" placeholder="Buka naran, ID, suku, telefone..."></div>
+      <select id="filterSexu"><option value="">Sexu hotu</option><option>Mane</option><option>Feto</option></select>
+      <select id="filterIdade"><option value="">Idade hotu</option><option>16-25</option><option>26-35</option><option>&gt;35</option></select>
+      <select id="filterPrezensa"><option value="">Prezensa hotu</option><option value="Sim">Prezensa de'it</option><option value="Lae">La prezensa</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Naran</th><th>Sexu</th><th>Idade</th><th>Telefone</th><th>Suku</th><th>Prezensa</th><th>Aksaun</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="empty">Seidauk iha membru.<br><span>Aumenta membru foun iha leten.</span></p>
+    </div>
+  </section>
+  <footer>© 2026 OJP — Lista Membro • Feito ho ❤️ iha Dili</footer>
+</main>
+<script>
+// Lista Membro - OJP | script.js
+// Data disimpan di localStorage (5000 membru max). Export/Import pakai SheetJS (.xlsx).
+const KEY = "lista-membro-ojp-v1";
+let membros = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+const $ = (id) => document.getElementById(id);
+const tbody = $("tbody"), empty = $("empty");
+
+function save() { localStorage.setItem(KEY, JSON.stringify(membros)); }
+function nextId() {
+  const n = membros.reduce((m, x) => Math.max(m, parseInt(String(x.id).replace(/\D/g, "")) || 0), 0);
+  return "OJP-" + String(n + 1).padStart(3, "0");
+}
+function filtered() {
+  const q = $("q").value.trim().toLowerCase();
+  return membros.filter((m) =>
+    (!$("filterSexu").value || m.sexu === $("filterSexu").value) &&
+    (!$("filterIdade").value || m.idade === $("filterIdade").value) &&
+    (!$("filterPrezensa").value || (m.prezensa ? "Sim" : "Lae") === $("filterPrezensa").value) &&
+    (!q || [m.id, m.naran, m.suku, m.telefone].join(" ").toLowerCase().includes(q))
+  );
+}
+function render() {
+  const list = filtered();
+  $("statTotal").textContent = membros.length;
+  $("statMane").textContent = membros.filter((m) => m.sexu === "Mane").length;
+  $("statFeto").textContent = membros.filter((m) => m.sexu === "Feto").length;
+  $("statPrezensa").textContent = membros.filter((m) => m.prezensa).length;
+  const hero = $("heroTotal"); if (hero) hero.textContent = membros.length;
+  const mane = membros.filter((m) => m.sexu === "Mane").length, feto = membros.filter((m) => m.sexu === "Feto").length, tot = Math.max(1, membros.length);
+  const bm = $("heroBarMane"), bf = $("heroBarFeto");
+  if (bm) bm.style.width = (mane / tot * 100) + "%";
+  if (bf) bf.style.width = (feto / tot * 100) + "%";
+  empty.style.display = list.length ? "none" : "block";
+  tbody.innerHTML = list.map((m) => `<tr>
+    <td><strong>${m.id}</strong></td><td>${escapeHtml(m.naran)}</td><td>${m.sexu}</td>
+    <td>${m.idade}</td><td>${escapeHtml(m.telefone || "-")}</td><td>${escapeHtml(m.suku)}</td>
+    <td><span class="badge ${m.prezensa ? "yes" : "no"}">${m.prezensa ? "Prezensa" : "Lae"}</span></td>
+    <td><div class="row-actions">
+      <button class="btn btn-toggle btn-sm" data-act="toggle" data-id="${m.id}">${m.prezensa ? "La Prezensa" : "Prezensa"}</button>
+      <button class="btn btn-del btn-sm" data-act="del" data-id="${m.id}">Hapus</button>
+    </div></td></tr>`).join("");
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+$("formMembro").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (membros.length >= 5000) return alert("Kapasidade 5000 membru to'o ona.");
+  membros.unshift({ id: nextId(), naran: $("fNaran").value.trim(), sexu: $("fSexu").value, idade: $("fIdade").value, telefone: $("fTelefone").value.trim(), suku: $("fSuku").value.trim(), prezensa: $("fPrezensa").checked });
+  save(); render(); e.target.reset();
+});
+tbody.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const m = membros.find((x) => x.id === btn.dataset.id); if (!m) return;
+  if (btn.dataset.act === "toggle") m.prezensa = !m.prezensa;
+  if (btn.dataset.act === "del" && confirm(`Hapus ${m.naran} (${m.id})?`)) membros = membros.filter((x) => x.id !== m.id);
+  save(); render();
+});
+["q", "filterSexu", "filterIdade", "filterPrezensa"].forEach((id) => $(id).addEventListener("input", render));
+$("btnReset").addEventListener("click", () => { $("q").value = ""; ["filterSexu", "filterIdade", "filterPrezensa"].forEach((id) => $(id).value = ""); render(); });
+$("btnPrint").addEventListener("click", () => window.print());
+
+$("btnExport").addEventListener("click", () => {
+  const rows = filtered().map((m) => ({ ID: m.id, Naran: m.naran, Sexu: m.sexu, Idade: m.idade, Telefone: m.telefone, Suku: m.suku, Prezensa: m.prezensa ? "Sim" : "Lae" }));
+  const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ ID: "", Naran: "", Sexu: "", Idade: "", Telefone: "", Suku: "", Prezensa: "" }]);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Lista Membro");
+  XLSX.writeFile(wb, "Lista-Membro-OJP.xlsx");
+});
+$("fileImport").addEventListener("change", async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const data = await file.arrayBuffer();
+  const wb = XLSX.read(data); const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+  let added = 0;
+  rows.forEach((r) => {
+    const naran = String(r.Naran || r.naran || "").trim(); if (!naran) return;
+    membros.push({ id: String(r.ID || r.id || nextId()), naran, sexu: r.Sexu || r.sexu || "Mane", idade: String(r.Idade || r.idade || "16-25"), telefone: String(r.Telefone || r.telefone || ""), suku: String(r.Suku || r.suku || ""), prezensa: String(r.Prezensa || "").toLowerCase() === "sim" });
+    added++;
+  });
+  save(); render(); alert(`${added} membru importadu.`);
+  e.target.value = "";
+});
+render();
+
+// Nav active state
+const here = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('.nav a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('active'); });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+OJP — Lista Membro Template
+
+CARA JALAN:
+1. Buka index.html (double-click) ATAU upload semua file ke GitHub Pages.
+2. Struktur: css/ = style, js/ = script, img/ = gambar, scss/ = source SCSS, lib/ = library pihak ketiga.
+3. Data membru tersimpan di browser (localStorage), Export/Import pakai Excel .xlsx.
+4. Jangan pindahkan file HTML keluar dari root — karena path css/js/img relatif dari root.
+
+HALAMAN:
+index.html = Dashboard + Lista Membro | about.html = Kona-ba | feature.html | service.html = Programa
+team.html = Ekipa | appointment.html = Rejistu | testimonial.html | contact.html | 404.html
